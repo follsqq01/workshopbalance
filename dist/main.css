@@ -107,16 +107,6 @@ img { display: block; max-width: 100%; }
   text-shadow: 4px 2px 2px #0004;
 }
 
-.home-loader-retry {
-  margin-top: 12px;
-  border: 0;
-  border-radius: 999px;
-  padding: 8px 18px;
-  background: var(--paper);
-  color: #21471e;
-  cursor: pointer;
-}
-
 .site-nav {
   display: flex;
   justify-content: center;
