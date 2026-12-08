@@ -49,7 +49,7 @@ async function loadHomeTrail(onImageReady) {
         await image.decode();
       }
       trailImages.set(poster, image);
-      onImageReady();
+      onImageReady?.();
     }
   }
   await Promise.all(Array.from({ length: 8 }, loadImages));

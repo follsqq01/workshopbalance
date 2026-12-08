@@ -11,11 +11,33 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/paper-texture.webp?v=2" id="home-paper-preload">
   <script>
-    document.documentElement.classList.add('is-loading-home');
-    const homePageLoaded = new Promise((resolve) => {
-      window.addEventListener('load', resolve, { once: true });
-    });
+    const visitKey = 'workshopbalance-visited';
+    const fromArchive = document.referrer
+      && new URL(document.referrer).origin === location.origin
+      && new URL(document.referrer).pathname === new URL('archive.html', location.href).pathname;
+    let showHomeLoader = !fromArchive;
+    try {
+      showHomeLoader &&= sessionStorage.getItem(visitKey) !== '1';
+    } catch {}
+
+    let homePageLoaded;
+    if (showHomeLoader) {
+      document.documentElement.classList.add('is-loading-home');
+      homePageLoaded = new Promise((resolve) => {
+        window.addEventListener('load', resolve, { once: true });
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
+      if (!showHomeLoader) {
+        try {
+          await loadHomeTrail();
+        } catch {
+          // Keep the page usable with the images that loaded.
+        }
+        return;
+      }
+
       const loader = document.querySelector('.home-loader');
       const progress = document.querySelector('.home-loader-progress');
       try {
@@ -41,6 +63,9 @@
           resourceReady();
         });
         await Promise.all([...pageResources, loadHomeTrail(resourceReady)]);
+        try {
+          sessionStorage.setItem(visitKey, '1');
+        } catch {}
         loader.setAttribute('aria-hidden', 'true');
         document.documentElement.classList.remove('is-loading-home');
       } catch {
@@ -53,7 +78,7 @@
   </script>
   <link rel="stylesheet" href="main.css?v=29">
   <script src="posters.js?v=3" defer></script>
-  <script src="main.js?v=11" defer></script>
+  <script src="main.js?v=12" defer></script>
 </head>
 <body>
   <div class="home-loader" role="status">
