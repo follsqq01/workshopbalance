@@ -16,13 +16,46 @@ let nextPoster = 0;
 let pauseTrailUntil = 0;
 let previewTrigger;
 const trailFades = new WeakMap();
+const trailImages = new Map();
 
 function homeLinkAt(event) {
   return document.elementsFromPoint(event.clientX, event.clientY)
     .find((element) => element.matches('.field .site-nav a, .field .intro a'));
 }
 
-function posterButton(poster, className) {
+function posterImage(poster, loading) {
+  const image = new Image();
+  image.alt = '';
+  image.width = poster.width;
+  image.height = poster.height;
+  image.loading = loading;
+  image.decoding = 'async';
+  image.draggable = false;
+  image.src = poster.image.replace('assets/works/', 'assets/thumbnails/');
+  return image;
+}
+
+async function loadHomeTrail(onImageReady) {
+  const queue = posters.values();
+  async function loadImages() {
+    for (const poster of queue) {
+      const image = posterImage(poster, 'eager');
+      try {
+        await image.decode();
+      } catch {
+        const retry = new URL(image.src);
+        retry.searchParams.set('retry', '1');
+        image.src = retry.href;
+        await image.decode();
+      }
+      trailImages.set(poster, image);
+      onImageReady();
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, loadImages));
+}
+
+function posterButton(poster, className, image = posterImage(poster, 'lazy')) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = className;
@@ -31,14 +64,6 @@ function posterButton(poster, className) {
   const version = poster.number ? `, работа ${poster.number}` : '';
   button.setAttribute('aria-label', `${action}${author}${version}`);
 
-  const image = new Image();
-  image.alt = '';
-  image.width = poster.width;
-  image.height = poster.height;
-  image.loading = className === 'poster' ? 'lazy' : 'eager';
-  image.decoding = 'async';
-  image.src = poster.image.replace('assets/works/', 'assets/thumbnails/');
-  image.draggable = false;
   button.append(image);
   button.addEventListener('click', (event) => {
     const link = className === 'trail-poster' && homeLinkAt(event);
@@ -94,13 +119,16 @@ function closePreview() {
 }
 
 function showTrailPoster(poster, from, to) {
+  const image = trailImages.get(poster);
+  if (!image || image.isConnected) return;
+
   const previous = trail.lastElementChild;
   if (previous && !previous.inert) {
     if (reduceMotion.matches) previous.remove();
     else fadeTrailPoster(previous, 540, 1000);
   }
 
-  const button = posterButton(poster, 'trail-poster');
+  const button = posterButton(poster, 'trail-poster', image);
   button.tabIndex = -1;
   button.style.left = `${to.x}px`;
   button.style.top = `${to.y}px`;

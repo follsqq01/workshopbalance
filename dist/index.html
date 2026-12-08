@@ -14,8 +14,10 @@
       window.addEventListener('load', resolve, { once: true });
     });
     document.addEventListener('DOMContentLoaded', async () => {
+      const loader = document.querySelector('.home-loader');
       const progress = document.querySelector('.home-loader-progress');
       try {
+        const posterCount = posters.length;
         const texture = new Image();
         texture.src = document.querySelector('#home-paper-preload').href;
         const logo = document.querySelector('.logo img');
@@ -23,30 +25,41 @@
           homePageLoaded,
           logo.decode(),
           texture.decode(),
-          document.fonts.load('600 1em "Golos Text"', 'Загрузка work/shop balance 0123456789%'),
+          document.fonts.load('600 1em "Golos Text"', 'Загрузка work/shop balance'),
+          document.fonts.load('700 1em "Golos Text"', '0123456789%'),
         ];
+        const total = resources.length + posterCount;
         let loaded = 0;
-        await Promise.allSettled(resources.map(async (resource) => {
-          await resource;
+        function resourceReady() {
           loaded += 1;
-          progress.textContent = `${Math.round(loaded / resources.length * 100)}%`;
-        }));
-      } finally {
-        document.querySelector('.home-loader').setAttribute('aria-hidden', 'true');
+          progress.textContent = `${Math.floor(loaded / total * 100)}%`;
+        }
+        const pageResources = resources.map(async (resource) => {
+          await resource;
+          resourceReady();
+        });
+        await Promise.all([...pageResources, loadHomeTrail(resourceReady)]);
+        loader.setAttribute('aria-hidden', 'true');
         document.documentElement.classList.remove('is-loading-home');
+      } catch {
+        loader.querySelector('.home-loader-message').textContent = 'Не удалось загрузить все материалы';
+        const retry = loader.querySelector('.home-loader-retry');
+        retry.addEventListener('click', () => location.reload(), { once: true });
+        retry.hidden = false;
       }
     }, { once: true });
   </script>
-  <link rel="stylesheet" href="main.css?v=27">
+  <link rel="stylesheet" href="main.css?v=28">
   <script src="posters.js?v=3" defer></script>
-  <script src="main.js?v=10" defer></script>
+  <script src="main.js?v=11" defer></script>
 </head>
 <body>
   <div class="home-loader" role="status">
     <div class="paper-layer" aria-hidden="true"></div>
     <div class="home-loader-content">
       <p class="home-loader-progress" aria-hidden="true">0%</p>
-      <p>Загрузка…</p>
+      <p class="home-loader-message">Загрузка…</p>
+      <button class="home-loader-retry" type="button" hidden>Повторить</button>
     </div>
   </div>
   <main>
