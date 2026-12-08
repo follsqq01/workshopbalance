@@ -97,15 +97,14 @@ img { display: block; max-width: 100%; }
 }
 
 .home-loader-progress {
-  padding-bottom: .18em;
+  padding: .04em .16em;
   color: var(--paper);
   font-size: clamp(72px, 16vw, 180px);
   font-weight: 700;
-  line-height: .8;
+  line-height: 1;
   letter-spacing: -.11em;
   font-variant-numeric: tabular-nums;
   text-shadow: 4px 2px 2px #0004;
-  transform: rotate(-3.57deg);
 }
 
 .home-loader-retry {
