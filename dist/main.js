@@ -32,11 +32,12 @@ function posterButton(poster, className) {
   button.setAttribute('aria-label', `${action}${author}${version}`);
 
   const image = new Image();
-  image.src = poster.image;
   image.alt = '';
   image.width = poster.width;
   image.height = poster.height;
   image.loading = className === 'poster' ? 'lazy' : 'eager';
+  image.decoding = 'async';
+  image.src = poster.image.replace('assets/works/', 'assets/thumbnails/');
   image.draggable = false;
   button.append(image);
   button.addEventListener('click', (event) => {

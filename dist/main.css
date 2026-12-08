@@ -36,7 +36,7 @@
   --paper: #fff;
   --ink: #331027;
   --yellow: #f4d331;
-  --paper-texture: url("assets/paper-texture.webp");
+  --paper-texture: url("assets/paper-texture.webp?v=2");
   font: 600 100%/1.2 "Golos Text", Arial, sans-serif;
   color: var(--paper);
   background: var(--pink);
@@ -525,7 +525,7 @@ img { display: block; max-width: 100%; }
     color: transparent;
     background-image:
       linear-gradient(var(--letter-paper), var(--letter-paper)),
-      url("assets/paper-texture.webp");
+      var(--paper-texture);
     background-size: auto, 1100px auto;
     background-clip: text;
   }
