@@ -1,0 +1,4 @@
+.DS_Store
+/.openai/
+/dist/assets/* day/
+/dist/assets/paper-texture.png

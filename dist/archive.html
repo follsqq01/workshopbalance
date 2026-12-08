@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#61c154">
+  <meta name="description" content="Архив работ плакатного марафона Воркшопной Баланс.">
+  <title>Архив — Воркшопная Баланс</title>
+  <link rel="stylesheet" href="main.css?v=24">
+  <script src="posters.js?v=3" defer></script>
+  <script src="main.js?v=9" defer></script>
+</head>
+<body class="archive-page">
+  <div class="paper-layer" aria-hidden="true"></div>
+  <header id="archive-top" tabindex="-1">
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="archive.html" aria-current="page">Архив</a>
+      <a href="index.html#about">О марафоне</a>
+      <a href="https://t.me/workshopbalance">Контакты</a>
+    </nav>
+  </header>
+  <nav class="day-rail" aria-label="Дни марафона"></nav>
+  <main class="posters" aria-label="Архив работ">
+    <div id="poster-days"></div>
+  </main>
+  <a class="back-to-top" href="#archive-top" aria-label="В начало архива" inert><span aria-hidden="true">↑</span></a>
+  <dialog class="preview" id="preview" aria-labelledby="preview-title">
+    <button class="close" type="button" aria-label="Закрыть превью" autofocus>×</button>
+    <div class="preview-content">
+      <img class="preview-art" alt="" hidden>
+      <video class="preview-art" muted playsinline preload="metadata" hidden></video>
+      <div class="preview-caption">
+        <h2 id="preview-title"></h2>
+        <a class="preview-handle" hidden></a>
+        <p class="preview-uncredited" hidden>Автор не указан</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
